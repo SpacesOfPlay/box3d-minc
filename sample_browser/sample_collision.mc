@@ -88,7 +88,7 @@ void step_capsule_cast_ray(f32 timeStep) {
 // query results. Any query divergence cascades into the final state.
 const i32 QUERY_SPAWN_COUNT = 50;
 const f32 QUERY_SPAWN_CAST_RADIUS = 0.5f;
-const u32 B3_HASH_INIT = 5381;
+private const u32 B3_HASH_INIT = 5381;
 
 b3BodyId[QUERY_SPAWN_COUNT] g_qs_bodies;
 i32 g_qs_spawn_count;

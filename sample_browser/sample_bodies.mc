@@ -516,7 +516,7 @@ bool weeble_controls() {
 }
 
 // samples/sample_bodies.cpp GyroscopicPrecession
-const f32 FLT_EPSILON = 1.192092896e-07f;
+private const f32 FLT_EPSILON = 1.192092896e-07f;
 
 b3BodyId g_gp_top;
 f32 g_gp_mass;

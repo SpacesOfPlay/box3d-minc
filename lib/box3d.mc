@@ -17782,7 +17782,7 @@ u64 b3Hash64NonZero(u8* bytes, i32 n) {
         return 1;
     }
     u64 h = rapidhash(bytes, cast(u64, n));
-    return cast(u64, h == 0 ? 1 : h);
+    return h == 0 ? 1 : h;
 }
 
 // SPDX-FileCopyrightText: 2026 Erin Catto
@@ -21781,8 +21781,8 @@ void b3FindFarthestPointsAlongCardinalAxes(i32* index1Out, i32* index2Out, f32 t
     b3Vec3 v0 = vertexBase[0];
     b3Vec3[3] minPt = {v0, v0, v0};
     b3Vec3[3] maxPt = {v0, v0, v0};
-    i32[3] minIndex = {0, 0, 0};
-    i32[3] maxIndex = {0, 0, 0};
+    i32[3] minIndex;
+    i32[3] maxIndex;
     for i32 i = 1; i < vertexCount; ++i {
         b3Vec3 v = vertexBase[i];
         if v.x < minPt[0].x {
@@ -26349,8 +26349,8 @@ b3FeaturePair b3FlipPair(b3FeaturePair pair) {
         memcpy(&pair.owner2, B3_SWAP_TEMP, cast(u64, sizeof(pair.owner1)));
         if !(0 != 0) { break; }
     }
-    pair.owner1 = cast(u8, 1 - pair.owner1);
-    pair.owner2 = cast(u8, 1 - pair.owner2);
+    pair.owner1 = cast(u8, 1 - cast(i32, pair.owner1));
+    pair.owner2 = cast(u8, 1 - cast(i32, pair.owner2));
     while true {
         noinit u8[sizeof(pair.index1)] B3_SWAP_TEMP;
         memcpy(B3_SWAP_TEMP, &pair.index1, cast(u64, sizeof(pair.index1)));
@@ -32764,7 +32764,7 @@ u32 b3AddName(b3NameCache* cache, u8* name) {
     }
     u64 length = strlen(name);
     u32 id = b3Hash32(name, length);
-    id = cast(u32, id == 0 ? 1 : id);
+    id = id == 0 ? 1 : id;
     b3NameMap* map = cache.map;
     b3NameMap_itr itr = b3NameMap_get(map, id);
     if b3NameMap_is_end(itr) == false {
@@ -36968,7 +36968,7 @@ void b3RecW_WHEELJOINTDEF(b3RecBuffer* buf, b3WheelJointDef v) {
 // interleave records in the shared buffer.
 i32 b3RecReserveU32(b3RecBuffer* buf) {
     i32 offset = buf.size;
-    u8[4] zero = {0, 0, 0, 0};
+    u8[4] zero;
     b3RecBufAppend(buf, zero, 4);
     return offset;
 }
@@ -37066,7 +37066,7 @@ bool b3RecPlaneTrampoline(b3ShapeId id, b3PlaneResult* planes, i32 planeCount, v
 void b3RecBeginRecord(b3Recording* rec, u8 opcode) {
     b3RecW_U8(&rec.buffer, opcode);
     rec.recordStart = rec.buffer.size;
-    u8[3] zero = {0, 0, 0};
+    u8[3] zero;
     b3RecBufAppend(&rec.buffer, zero, 3);
 }
 
